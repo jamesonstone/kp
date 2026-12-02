@@ -37,10 +37,10 @@
 - Load `docs/references/rules/testing-and-environment-validation.md` and `docs/references/testing.md` before implementation or validation
 - Keep map work file-scoped or narrowly bounded so synthesis stays deterministic
 - Prefer repo-local docs before secondary global inputs
-- For v2 feature-scoped work, keep must-read inputs small: the current `SPEC.md` section or decision, plus directly linked references, relationships, rules, evidence, or historical staged artifacts only when they affect that decision
+- For feature-scoped work, keep must-read inputs small: the current `SPEC.md` section or decision, plus directly linked references, relationships, rules, evidence, or historical staged artifacts only when they affect that decision
 - Treat generated `.kit/state.json` and task bundles as pointer/index data; recurse back to canonical Markdown before changing behavior
 - Treat rulesets under `docs/references/rules/` as just-in-time context; load only the linked ruleset sections whose `read_policy` and `applies_to` match the current decision
-- Treat `docs/notes/<feature>` as optional source material, not canonical truth; load `docs/references/rules/feature-notes.md` when notes may materially affect the task
+- Treat `docs/notes/<feature>` as optional source material, not canonical truth
 - For feature notes, read `docs/notes/<feature>/README.md` when the notes contract is unclear, then inspect only relevant files under `inbox/`, `references/`, or `responses/`
 - Do not load every note by default, ignore `.gitkeep` placeholders, and do not read `private/` unless the user explicitly points to local private context
 - Promote durable conclusions from notes into `SPEC.md`, `docs/CONSTITUTION.md`, or durable references, and record materially used note files in front matter references
@@ -51,7 +51,7 @@
 - Load `docs/references/rules/infrastructure-change-approval.md` before planning or performing mutations to public-cloud resources, Kubernetes resources or cluster state, or infrastructure-as-code source, configuration, or state
 - Load `docs/references/rules/cross-repository-program-coordination.md` before implementing or resuming an accepted plan that spans multiple repositories with dependent deliverables, staged deployment or activation, or expected agent or session handoff
 - Load `docs/references/rules/agent-team-orchestration.md` only when the immediate decision includes execution topology, subagent lanes, or read-only verification; do not load it for trivial single-lane tasks
-- Use indices first: start with `kit map <feature>` and `docs/PROJECT_PROGRESS_SUMMARY.md` to shortlist candidate prior features under `docs/specs/`
+- Start with the active spec and its references. Use `kit status --all` to find other feature specs
 - Treat prior feature docs, repo references, and secondary global inputs as conditional reads only
 - Do not load every ruleset by default; feature front matter references determine when a ruleset is must-read, conditional, evidence, or skipped
 - Open a prior feature doc only when it affects a shared interface or contract, overlapping files or modules, migrations or data shape, acceptance criteria, or an explicit relationship or reference link
@@ -60,8 +60,8 @@
 - Treat RLM as discovery and context selection first; do not jump straight into parallel execution while the candidate set is still broad
 - Always update affected documentation and ensure touched documents stay current and properly formatted before finishing the work
 - Record the docs, skills, and references that materially shaped the feature in canonical front matter references
-- Use `kit dispatch` only when the work moves from broad discovery into multi-lane execution planning
-- Load `docs/references/rules/human-authorship.md` before any commit, pull request, issue, review comment, or other attribution text
-- Load `docs/references/rules/agent-completion-output.md` before a substantial terminal completion or handoff response; answer ordinary conversational requests naturally without its structured envelope
+- Use native subagents only when the work can be safely decomposed
+- Read the Authorship section in `AGENTS.md` before any commit, pull request, issue, review comment, or other attribution text
+- Follow the Reporting section in `AGENTS.md` for completion and handoffs
 - Load `docs/references/rules/deadline-mode.md` only when the user explicitly signals a real time constraint or deadline in-thread; never infer or proactively suggest deadline mode
 - Load `docs/references/rules/deletion-safety.md` before designing deletion behavior or deleting persistent project, user, business, or external-system state

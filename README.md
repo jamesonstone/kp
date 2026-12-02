@@ -317,4 +317,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Maintainers
 
-Maintained by the [jamesonstone](https://github.com/jamesonstone) team.
+Maintained by [jamesonstone](https://github.com/jamesonstone).

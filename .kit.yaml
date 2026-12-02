@@ -1,261 +1,144 @@
 schema_version: 2
-goal_percentage: 95
 specs_dir: docs/specs
-skills_dir: .agents/skills
 constitution_path: docs/CONSTITUTION.md
-allow_out_of_order: false
-loop:
-    min_confidence: 95
-    max_iterations: 20
-    agent:
-        command: codex
-        args:
-            - --ask-for-approval
-            - never
-            - exec
-            - --model
-            - gpt-5.6
-            - --sandbox
-            - workspace-write
-            - --ignore-user-config
-            - --color
-            - never
-            - '-'
+source_file_line_limit: 300
 agents:
     - AGENTS.md
     - CLAUDE.md
     - .github/copilot-instructions.md
-instruction_scaffold_version: 2
+instruction_scaffold_version: 4
 feature_naming:
     numeric_width: 4
     separator: '-'
 registry:
     schema_version: 1
-    source:
-        repo: jamesonstone/kit
-        branch: main
     artifacts:
-        - kind: ruleset
-          slug: agent-completion-output
-          path: docs/references/rules/agent-completion-output.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/agent-completion-output.md
-          installed_hash: sha256:dcf31d54dd1daa3dacd16d4d7fbe3344541166ccc966d0b65ca3643a1136ea4a
+        - kind: project-guidance
+          slug: DESIGN.md
+          path: DESIGN.md
+          installed_hash: sha256:7744800713dd0616135a46bd2333ccd77cd7820031743103748ed219ec33e6eb
+          state: managed
+        - kind: project-guidance
+          slug: SECURITY.md
+          path: SECURITY.md
+          installed_hash: sha256:418e6602983021cedc2434d76bad915f34b23f668ec467ff24e4a4f92e97b7a7
           state: managed
         - kind: ruleset
           slug: agent-team-orchestration
           path: docs/references/rules/agent-team-orchestration.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/agent-team-orchestration.md
-          installed_hash: sha256:7e58799143baf4a8f6423602a85e01dcc8644efd634506144b41c9b49d421d09
+          installed_hash: sha256:ca656a42911a5d938c0ddefbd8417346433ed048561b216858b895d2510286bd
+          state: managed
+        - kind: ruleset
+          slug: asd-ste100
+          path: docs/references/rules/asd-ste100.md
+          installed_hash: sha256:09a146f4c43bb815a521f9b2b8928c1fad9d5ed3acb6ef0953a4e9e1e3213e9b
           state: managed
         - kind: ruleset
           slug: aws-agent-toolkit-guidance
           path: docs/references/rules/aws-agent-toolkit-guidance.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 78228da330fbc4ec411431c4858c8d819523ecb1
-          source_path: docs/references/rules/aws-agent-toolkit-guidance.md
-          installed_hash: sha256:448122b59b65bf6de0bcba96b4f04e61eb686d71b9e8f957164c5b60da641e59
+          installed_hash: sha256:7cfe3f9a783a92b61e421ffd7a98e402f87b500e1cfc7960de23a2bb9d3a8fda
           state: managed
         - kind: ruleset
           slug: backend-service-architecture
           path: docs/references/rules/backend-service-architecture.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: f5b0e33bb7960bb678cf11b34eb8104a3ffdaf90
-          source_path: docs/references/rules/backend-service-architecture.md
-          installed_hash: sha256:40b79a158bf9b83f21445555dc07cdf58641817bbe034ede4c72530346b212f3
+          installed_hash: sha256:930680753a24a14f699c8de86f92ac8f8580bd32f0239ec4dfc0050a034d6a1c
           state: managed
         - kind: ruleset
-          slug: codex-thread-initialization
-          path: docs/references/rules/codex-thread-initialization.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/codex-thread-initialization.md
-          installed_hash: sha256:89a409806a5bee935d9af9b090ca4737b772cfc371f022724adce285f3636996
-          state: managed
-        - kind: ruleset
-          slug: coding-agent-context-usage
-          path: docs/references/rules/coding-agent-context-usage.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 231e471dd8cc9c53c8acc883446f13513e9da975
-          source_path: docs/references/rules/coding-agent-context-usage.md
-          installed_hash: sha256:7a1b8c2e89ca8fd04e4f22b04e70d3c9d34b0499332cac7fa5efcc6a76218971
+          slug: ci-outage
+          path: docs/references/rules/ci-outage.md
+          installed_hash: sha256:9c581031c053606f07de71b463f5e4a08c25a76beef1e7fed10e3fbb71f005db
           state: managed
         - kind: ruleset
           slug: constitution-curation
           path: docs/references/rules/constitution-curation.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/constitution-curation.md
-          installed_hash: sha256:dc146b392cd23611ec1f15ba7e98917d86affbcf813019d35aab9cac07904767
+          installed_hash: sha256:d812f09552ecd5fdb253f26e5dd243721960a9cf43fd7629c553ec80823f45f9
           state: managed
         - kind: ruleset
           slug: cross-repository-program-coordination
           path: docs/references/rules/cross-repository-program-coordination.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/cross-repository-program-coordination.md
-          installed_hash: sha256:165b50b117f37a2fbd5eaefd2124cfd4b9b24020af08fd92bff06123b242058d
+          installed_hash: sha256:4c8512b30a4489ec1b04c0626da7ab76adabda3100acd4bf912b23f9ee701cb4
           state: managed
         - kind: ruleset
           slug: deadline-mode
           path: docs/references/rules/deadline-mode.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/deadline-mode.md
-          installed_hash: sha256:f8c9bda977505c1a0418dcd8658d1f46a3b230fc4cec4f1981883f2342d6075c
+          installed_hash: sha256:aa8acfd3828edd85785fa563328fca0f687711cabf7a043cef965054b2081ece
           state: managed
         - kind: ruleset
           slug: deletion-safety
           path: docs/references/rules/deletion-safety.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 811d577c5e288f72c7c4b9319c15c4f85b2629ce
-          source_path: docs/references/rules/deletion-safety.md
-          installed_hash: sha256:36713999356e559c859923e986911aa9ecb2a42f6a138173efa92e3776b39423
+          installed_hash: sha256:8599c36236745b9b271d00eaaeeac1b4859309927ffd9f33482f3f05cd11cd33
           state: managed
         - kind: ruleset
-          slug: feature-notes
-          path: docs/references/rules/feature-notes.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: f5b0e33bb7960bb678cf11b34eb8104a3ffdaf90
-          source_path: docs/references/rules/feature-notes.md
-          installed_hash: sha256:7545870fd2f8dc484ff60f551c6c20f055856cdf4bc6a399195b1af259427450
+          slug: delivery
+          path: docs/references/rules/delivery.md
+          installed_hash: sha256:a20120e5608eef2948eea4d0b8c53816f4818a650c1c4db3212ab0da8204c8f7
+          state: managed
+        - kind: ruleset
+          slug: deployment-recovery
+          path: docs/references/rules/deployment-recovery.md
+          installed_hash: sha256:87732a2594a264be7509fa6924de8ae5a3997bb38f27ab6468c78aeb8c27e43e
           state: managed
         - kind: ruleset
           slug: frontend-application-architecture
           path: docs/references/rules/frontend-application-architecture.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: f5b0e33bb7960bb678cf11b34eb8104a3ffdaf90
-          source_path: docs/references/rules/frontend-application-architecture.md
-          installed_hash: sha256:31fafc0f1b1bf2690e88d6f713603f9eee178de14e4d1dffe880272523ee073c
-          state: managed
-        - kind: ruleset
-          slug: github-pr-delivery
-          path: docs/references/rules/github-pr-delivery.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/github-pr-delivery.md
-          installed_hash: sha256:0549ec8fcb3e022806baa5071df550750d0934f94193df4adc50423a0b307e2c
+          installed_hash: sha256:7a277cddb2d9cd7b6efbb619c2e4d54b72d02448f5f4ed0e191a4d20fd3f2ec9
           state: managed
         - kind: ruleset
           slug: github-pr-merge
           path: docs/references/rules/github-pr-merge.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/github-pr-merge.md
-          installed_hash: sha256:c7725a5929fead6d864f9d16e9a011f87db72d0327b539c7a58ee696bb64b7d8
+          installed_hash: sha256:be7640abf2a0514a8f348ee6dc75f9ae27ab3ee2a09f21437b61d74a3d2ed4ef
           state: local-custom
-        - kind: ruleset
-          slug: human-authorship
-          path: docs/references/rules/human-authorship.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 811d577c5e288f72c7c4b9319c15c4f85b2629ce
-          source_path: docs/references/rules/human-authorship.md
-          installed_hash: sha256:f972f8d2333ef48cb7f84624b51d553aaf276cc2014cb650e51b657dd53362d2
-          state: managed
         - kind: ruleset
           slug: infrastructure-change-approval
           path: docs/references/rules/infrastructure-change-approval.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/infrastructure-change-approval.md
-          installed_hash: sha256:19643fb9954fd1a3e5f274335f97ee2369ce1da41a546ee0c6a54ae9f733b770
-          state: managed
-        - kind: ruleset
-          slug: kit-capabilities-usage
-          path: docs/references/rules/kit-capabilities-usage.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 231e471dd8cc9c53c8acc883446f13513e9da975
-          source_path: docs/references/rules/kit-capabilities-usage.md
-          installed_hash: sha256:90c5876250b2140d8a08369e10dae1ab368db50a2595d17c36bea06064b7b094
+          installed_hash: sha256:e41173e357d620501381c36c3bd8e0a2646f3817699018275c758907e7a53de3
           state: managed
         - kind: ruleset
           slug: llms-txt
           path: docs/references/rules/llms-txt.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: f5b0e33bb7960bb678cf11b34eb8104a3ffdaf90
-          source_path: docs/references/rules/llms-txt.md
-          installed_hash: sha256:4aaa326493395e357b1cd28ed2dda4c2c454e0fe7fa31fffdeea753bd6fb5884
+          installed_hash: sha256:c710688c0ec80b86dd2d7541da52465cf2a344e2ba501f902c005e9d6d1cf518
+          state: managed
+        - kind: ruleset
+          slug: local-runtime-lifecycle
+          path: docs/references/rules/local-runtime-lifecycle.md
+          installed_hash: sha256:78cf671384da7cdbfc45bc69583cfdb8d9a4095db520c0e9dacafc96faa6ca15
+          state: managed
+        - kind: ruleset
+          slug: mint-deployment-lifecycle
+          path: docs/references/rules/mint-deployment-lifecycle.md
+          installed_hash: sha256:28295ed2eed89f77ec92112e0b13b28dd51f18a63038fa8a4ce8f0a5f6480d20
           state: managed
         - kind: ruleset
           slug: readme-header-tagline
           path: docs/references/rules/readme-header-tagline.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/readme-header-tagline.md
-          installed_hash: sha256:fe42ec1c6ff7e577a6a8de7f3c5bb74dc81782da566b28a5e8b90ec28df349ee
+          installed_hash: sha256:8cb9285dddbb78d5bbdbbbc0ac1b50fe65c5ae8c2cb369e68c334788432b8094
           state: managed
         - kind: ruleset
-          slug: safety-guardrails
-          path: docs/references/rules/safety-guardrails.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/safety-guardrails.md
-          installed_hash: sha256:4c78649626f58fb96bec6002a1f73586c69dcc06185cd9e1bc038dca8340d042
+          slug: shell-environment
+          path: docs/references/rules/shell-environment.md
+          installed_hash: sha256:772daed95820d3bd0fc02ff325ce778f86fce8d02f973622a3985e4f954a5cc2
           state: managed
         - kind: ruleset
           slug: slack-read-only
           path: docs/references/rules/slack-read-only.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/slack-read-only.md
-          installed_hash: sha256:5640bb1b5db0dd6e6b5646a7fb15cf763ac62492c81cdf6f089db49dac68fff1
+          installed_hash: sha256:5848917b9a2add0685efe744f6b441bd64cb623b6e7275aec871f0774a04dae8
           state: managed
         - kind: ruleset
-          slug: source-file-size
-          path: docs/references/rules/source-file-size.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: f5b0e33bb7960bb678cf11b34eb8104a3ffdaf90
-          source_path: docs/references/rules/source-file-size.md
-          installed_hash: sha256:270f3df4d0619b68ce9cdc21e6725a53089495355d4697a41ccf4d4c454aacb0
+          slug: standard-operating-procedures
+          path: docs/references/rules/standard-operating-procedures.md
+          installed_hash: sha256:873dd91e427e2b29d9026f6e68961ab83a32b0edc5e409f0e531a8f78956af9f
           state: managed
         - kind: ruleset
           slug: testing-and-environment-validation
           path: docs/references/rules/testing-and-environment-validation.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: 971194f9c6b0191fabd1e119150e07ff4307ed81
-          source_path: docs/references/rules/testing-and-environment-validation.md
-          installed_hash: sha256:f58854baf44f4c82ee6f0286c40fa81a5f3d812d6394d1d37b054408d4c2cea7
+          installed_hash: sha256:0598a2e87e725110c52fe4aa0c0a4cc61d68346ecf5a45b081f419b88ebca9d4
           state: managed
         - kind: ruleset
-          slug: work-lane-gating
-          path: docs/references/rules/work-lane-gating.md
-          source_repo: jamesonstone/kit
-          source_branch: main
-          source_commit: a0fc3c62636ccfa80a6691bf9432ad08a473984c
-          source_path: docs/references/rules/work-lane-gating.md
-          installed_hash: sha256:0929134ec8deca56a538356838c98f2098eef4f8a7876cde6812e31221a5de53
+          slug: work-cleanup
+          path: docs/references/rules/work-cleanup.md
+          installed_hash: sha256:deba89b24ce34deb54b51206e368a8b8b549867834f9be76512ec3b56c6125dc
           state: managed
 aws:
-    profile: personal
     account_id: "643314767733"
+    profile: personal
     region: us-east-1
-project_refresh:
-    constitution:
-        feature_interval: 5
-        max_age_days: 30

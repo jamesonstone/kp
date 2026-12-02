@@ -45,3 +45,6 @@ go.work.sum
 
 # Kit local generated environment, cache, and scratch artifacts
 .kit/loops/
+
+# Kit local environment, cache, scratch artifacts, and SOPs
+/docs/sops/local/
