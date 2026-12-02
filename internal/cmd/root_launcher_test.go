@@ -26,7 +26,7 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantIDs := []string{"command:cursor:env-setup", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
+	wantIDs := []string{"command:cursor:env-setup", "prompt:handoff", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
 	if strings.Join(itemIDs(got), ",") != strings.Join(wantIDs, ",") {
 		t.Fatalf("launcher items = %v, want %v", itemIDs(got), wantIDs)
 	}
@@ -35,14 +35,19 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 	if cursor.Title != "Set up a Cursor cloud environment" || cursor.Command != "kp cursor env-setup" || cursor.Group != "prompts" {
 		t.Fatalf("cursor item = %+v", cursor)
 	}
-	review := got[2]
+	handoff := got[1]
+	if handoff.Title != "Create a temporary Markdown handoff" || handoff.Command != "kp handoff" || handoff.Group != "prompts" {
+		t.Fatalf("handoff item = %+v", handoff)
+	}
+	review := got[3]
 	if review.Title != "Independent branch/PR review" || review.Command != "kp review" || review.Group != "prompts" {
 		t.Fatalf("review item = %+v", review)
 	}
-	if got[4].Title != "Start a task from scratch" || got[4].Command != "kp task" || got[4].Group != "prompts" {
-		t.Fatalf("task item = %+v", got[4])
+	task := got[5]
+	if task.Title != "Start a task from scratch" || task.Command != "kp task" || task.Group != "prompts" {
+		t.Fatalf("task item = %+v", task)
 	}
-	for _, item := range got[5:] {
+	for _, item := range got[6:] {
 		if item.Group != "commands" {
 			t.Fatalf("tool item %q in group %q", item.ID, item.Group)
 		}

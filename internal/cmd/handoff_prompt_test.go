@@ -69,9 +69,26 @@ func TestHandoffPromptsPrintApprovedContracts(t *testing.T) {
 	}
 }
 
-func TestLegacyHandoffPromptIsRemoved(t *testing.T) {
-	_, _, err := executeTestCommand(t, "handoff", "--print")
-	if ExitCode(err) != ExitUser {
-		t.Fatalf("ExitCode = %d, err = %v", ExitCode(err), err)
+func TestHandoffPromptPrintsApprovedInstructions(t *testing.T) {
+	fake := &fakeClipboard{}
+	stdout, stderr, err := executeTestCommand(t, "handoff", "--print", withClipboard(fake))
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	const wantHash = "66c61b843a62a90e79f7feb315bad098c821a2559d0f6b4004a2419f5adb238d"
+	if gotHash := fmt.Sprintf("%x", sha256.Sum256([]byte(stdout))); gotHash != wantHash {
+		t.Fatalf("handoff prompt hash = %s, want %s", gotHash, wantHash)
+	}
+	if stderr != "" || fake.copied != "" || fake.verified != "" {
+		t.Fatalf("stderr = %q, clipboard copied = %q, verified = %q", stderr, fake.copied, fake.verified)
+	}
+
+	copyStdout, _, err := executeTestCommand(t, "handoff", "--copy", withClipboard(fake))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if copyStdout != "" || fake.copied != stdout || fake.verified != stdout {
+		t.Fatalf("stdout = %q, clipboard copied = %q, verified = %q", copyStdout, fake.copied, fake.verified)
 	}
 }

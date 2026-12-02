@@ -14,6 +14,7 @@
 | 0009 | review-command | `docs/specs/0009-review-command` | deliver | no | 2026-09-29 | Adds `kp review` as a built-in prompt for an independent, read-only correctness review of the current branch or pull request against the target branch, without expanding `pr`, `punchlist`, `ship`, or `merge`. |
 | 0010 | init-command | `docs/specs/0010-init-command` | deliver | no | 2026-09-29 | Adds `kp init` as a dedicated interactive questionnaire that constructs a coding-agent prompt from objective, context, invariants, constraints, and definition of done, then prints and copies the generated body. TTY Shift+Enter inserts newlines; generated section headers use emoji prefixes. The focused `kp` launcher includes Init. |
 | 0011 | picker-tui | `docs/specs/0011-picker-tui` | deliver | no | 2026-09-30 | Replaces the `fzf` picker behind `kp` and `kp list` with a restrained two-pane Bubble Tea v2 TUI that keeps the same keys, preview, stdout, clipboard, and exit semantics, and moves ten legacy prompts under a `kp v0` compatibility namespace. |
+| 0012 | handoff-command | `docs/specs/0012-handoff-command` | deliver | no | 2026-12-02 | Adds `kp handoff` as a built-in prompt that asks a coding agent to write a short temporary Markdown handoff and return its absolute path. |
 
 ## PROJECT INTENT
 
@@ -115,6 +116,15 @@ See `docs/CONSTITUTION.md` for project-wide constraints and principles.
 - **OPEN ITEMS**: Issue #66 tracks delivery on `GH-66`. Hosted pull-request correctness checks remain unavailable because the repository has no validation workflow.
 - **POINTERS**: `docs/specs/0011-picker-tui/SPEC.md`
 
+### handoff-command
+
+- **STATUS**: deliver
+- **PAUSED**: no
+- **INTENT**: Give a fresh coding agent the first action, current state, evidence, remaining work, and authority in a short Markdown file.
+- **APPROACH**: Embed the supplied prompt and reuse the root registry, clipboard behavior, and discovery paths.
+- **OPEN ITEMS**: Issue #72 tracks pull-request review. Hosted correctness checks are unavailable.
+- **POINTERS**: `docs/specs/0012-handoff-command/SPEC.md`
+
 ## LAST UPDATED
 
-2026-09-30 12:00:00 EDT
+2026-12-02
