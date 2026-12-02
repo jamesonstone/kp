@@ -57,6 +57,9 @@ kp
 # see the grouped help page
 kp --help
 
+# ask the current coding agent to write a temporary Markdown handoff
+kp handoff
+
 # independently review the current branch or PR for correctness
 kp review
 
@@ -132,6 +135,7 @@ prompt. Select Help for the complete command reference.
 | `kp --help`                | Show the grouped help page without opening the launcher.          | Terminal discovery, docs, scripts | ✅ ready        |
 | `kp task`                  | Start a task from scratch: fill in the template in your editor, then print and copy it. `kp init` is an alias. | Starting a coding-agent task      | ✅ ready        |
 | `kp task --output-only`    | Print the blank task template without copying.                    | Pipes, scripts, local files       | ✅ ready        |
+| `kp handoff`               | Print and copy a prompt asking the coding agent to write a temporary Markdown handoff. | Resuming work in a fresh agent chat | ✅ ready        |
 | `kp merge`                 | Print and copy the context-aware merge/deployment prompt.         | Cross-repo release coordination   | ✅ ready        |
 | `kp review`                | Print and copy a read-only correctness review of the branch/PR against its target and stated intent. | Coding-agent chats              | ✅ ready        |
 | `kp ship`                  | Print and copy the task-delivery pre-authorization prompt.        | Coding-agent chats that should land through merge | ✅ ready        |
@@ -161,6 +165,7 @@ prompt. Select Help for the complete command reference.
 
 | Prompt   | Label                                 | Status      |
 | -------- | ------------------------------------- | ----------- |
+| `handoff` | Create a temporary Markdown handoff   | ✅ embedded |
 | `merge`  | Context-aware PR merge and deployment | ✅ embedded |
 | `review` | Independent branch/PR review          | ✅ embedded |
 | `ship`   | Pre-authorize task delivery           | ✅ embedded |
@@ -312,4 +317,4 @@ MIT. See [LICENSE](LICENSE).
 
 ## Maintainers
 
-Maintained by the [jamesonstone](https://github.com/jamesonstone) team.
+Maintained by [jamesonstone](https://github.com/jamesonstone).

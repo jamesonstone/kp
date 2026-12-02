@@ -53,7 +53,7 @@ references:
     type: "reference"
     target: "docs/references/coding-agent-prompts.md"
     relation: "informs"
-    read_policy: "should"
+    read_policy: "conditional"
     used_for: "sourced rubric for reviewing built-in prompts"
     status: "active"
 delivery_intent: "issue_branch_pr_ready"

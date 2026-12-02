@@ -3,9 +3,7 @@ kind: workflow
 slug: pull-request-merge
 description: Resolve bounded standing authority to exact current pull requests and reconcile policy, identity, readiness, dependencies, deployment, and risk gates.
 rules:
-  - slug: safety-guardrails
-    required: true
-  - slug: agent-completion-output
+  - slug: delivery
     required: true
   - slug: deletion-safety
     required: true
@@ -21,10 +19,7 @@ rules:
     required: false
 evidence:
   - kind: routing
-    path: docs/agents/README.md
-    required: true
-  - kind: guardrails
-    path: docs/agents/GUARDRAILS.md
+    path: AGENTS.md
     required: true
   - kind: project-memory
     path: docs/CONSTITUTION.md

@@ -65,7 +65,7 @@ head, passing check, retry, session, or unchanged ledger cannot.
   of the standing-authority identity and must never be submitted for separate
   authorization.
 - Treat the resolved existing pull-request set as explicit continuation under
-  `work-lane-gating`. Do not create a new coordination issue, branch, worktree,
+  `delivery`. Do not create a new coordination issue, branch, worktree,
   or pull request merely to prepare or execute the merge plan.
 - Exact-head identity is a readiness constraint. An in-scope in-place repair
   keeps the same pull request in the graph but invalidates its readiness until

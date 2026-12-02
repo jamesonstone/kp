@@ -3,8 +3,8 @@
 ## Work Lane Precondition
 
 - Read-only discovery and planning may run before a lane exists
-- Before any repository write, obtain the explicit new-lane versus
-  continue-existing choice and record the complete pull-request landing plan
+- Follow [delivery](../references/rules/delivery.md). Default to a new lane
+  and continue an existing lane only when the user directs that outcome
 - Create or update feature artifacts only inside the selected non-primary
   writable worktree
 
@@ -12,14 +12,15 @@
 
 - Use this path for new features, substantial behavioral changes, cross-component changes, or work that already has feature docs
 - Do not load every artifact up front
-- In v2 feature work, start from `SPEC.md`; it is the single durable feature artifact
-- Use `SPEC.md` sections for thesis, context, clarifications, requirements, assumptions, acceptance criteria, implementation plan, task checklist, validation map, reflection notes, documentation updates, delivery decision, and evidence
+- Start from the single durable `SPEC.md`. Record purpose, context,
+  requirements, the accepted plan, decisions, discoveries, validation,
+  outcome, and repository memory
 - Treat legacy `BRAINSTORM.md`, `PLAN.md`, and `TASKS.md` as historical context unless the user explicitly chooses a legacy staged command
 - Use `BRAINSTORM.md` only for unresolved historical rationale
 - Use `PLAN.md` and `TASKS.md` only for legacy staged flows or historical comparison
 - Use prior feature docs only through explicit reference or relationship links
 - Resolve repository-discoverable facts first; ask only about material non-discoverable choices, and begin implementation only when unresolved assumptions are zero
-- Run the v2 readiness gates before writing code: clarification complete, acceptance criteria binary-verifiable, task checklist mapped to criteria, validation mapped 1:1, delivery intent known
+- Check implementation readiness before writing code: clarification complete, acceptance criteria binary-verifiable, task checklist mapped to criteria, validation mapped 1:1, delivery intent known
 - Update docs first when the implementation changes behavior, requirements, or approach
 
 ## Source Of Truth
@@ -43,7 +44,7 @@ Execution order for feature work:
 
 - `SPEC.md` controls requirements, plan, tasks, validation, reflection, delivery, and evidence
 - `CONSTITUTION.md` controls project invariants
-- `BRAINSTORM.md`, `PLAN.md`, and `TASKS.md` are non-binding historical context in v2 unless the user chooses a legacy staged flow
+- `BRAINSTORM.md`, `PLAN.md`, and `TASKS.md` are non-binding historical context unless the user chooses a legacy staged flow
 
 ## Ad Hoc Work
 
@@ -62,6 +63,5 @@ Execution order for feature work:
 ## Feature Docs
 
 - `docs/specs/<feature>/` remains the source of truth for feature-scoped work
-- v2 feature work keeps durable workflow state in `SPEC.md`
-- `SPEC.md` front matter should include `workflow_version: 2` and a current `phase`
+- `SPEC.md` front matter should include `workflow_version: 3` and a current `phase`
 - Keep references, relationships, and skills metadata current when those docs are touched

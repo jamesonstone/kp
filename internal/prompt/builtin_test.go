@@ -14,7 +14,7 @@ func TestBuiltIn_LoadsApprovedPrompts(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantNames := []string{"merge", "review", "ship"}
+	wantNames := []string{"handoff", "merge", "review", "ship"}
 	if len(prompts) != len(wantNames) {
 		t.Fatalf("len(prompts) = %d, want %d", len(prompts), len(wantNames))
 	}
@@ -69,7 +69,7 @@ func TestBuiltIn_CursorLoadsEnvSetup(t *testing.T) {
 }
 
 func TestBuiltIn_SourceFilesAreUsablePromptDocuments(t *testing.T) {
-	for _, name := range []string{"cursor/env-setup.md", "v0/agent-handoff.md", "v0/chat-handoff.md", "v0/clarify.md", "v0/continue.md", "v0/goal.md", "merge.md", "v0/parentthread.md", "v0/plan.md", "v0/pr.md", "v0/punchlist.md", "review.md", "ship.md", "v0/status.md"} {
+	for _, name := range []string{"cursor/env-setup.md", "handoff.md", "v0/agent-handoff.md", "v0/chat-handoff.md", "v0/clarify.md", "v0/continue.md", "v0/goal.md", "merge.md", "v0/parentthread.md", "v0/plan.md", "v0/pr.md", "v0/punchlist.md", "review.md", "ship.md", "v0/status.md"} {
 		t.Run(name, func(t *testing.T) {
 			got, err := os.ReadFile(filepath.Join("..", "..", "prompts", name))
 			if err != nil {

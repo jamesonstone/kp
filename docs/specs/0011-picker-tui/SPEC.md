@@ -29,7 +29,7 @@ references:
     type: "feature_artifact"
     target: "docs/specs/0010-init-command/SPEC.md"
     relation: "constrains"
-    read_policy: "should"
+    read_policy: "must"
     used_for: "Init launcher row and questionnaire entry"
     status: "active"
 delivery_intent: "issue_branch_pr_ready"
@@ -158,7 +158,7 @@ names can be reused.
   continuous design judgment: one picker package, its two call sites, the
   prompt split, and tests share state and visual decisions`.
 
-## TASK CHECKLIST
+## ACCEPTED PLAN
 
 - [x] Move ten prompts to `prompts/v0/`; add `V0BuiltIns`, `kp v0`, the
   reserved name, the root not-found pointer, and a help section.
@@ -194,7 +194,7 @@ names can be reused.
 Issue #66, branch `GH-66`, canonical worktree
 `~/worktrees/jamesonstone/kp/GH-66`, ready pull request to `main`.
 
-## REVIEW
+## DISCOVERIES
 
 An independent review pass looked for unnecessary visuals, unnecessary
 complexity, and bugs. Applied: header query truncation (it could overflow the
@@ -245,3 +245,14 @@ truncates), and `›`/`│`/`…` (ambiguous width only in CJK-width terminals).
 - Real-terminal visual check on light and dark themes — `PENDING` for the
   human reviewer; the pty run proves structure and SGR usage, not appearance.
 - Production validation — `NOT_APPLICABLE`: local CLI.
+
+## OUTCOME
+
+The Bubble Tea v2 picker replaced the fzf launcher, legacy prompts moved
+under `kp v0`, and `kp task` became the primary task-creation command.
+The local evidence above records the result at delivery.
+
+## REPOSITORY MEMORY
+
+The README covers launcher and command behavior. The Constitution records
+the dependency choice, and the testing reference holds the validation commands.

@@ -43,12 +43,8 @@ Apply this ordered decision to the exact current conversation:
    effectively unchanged title. Remember the last applied/suggested title in
    the existing conversation context, not in a new persistent store.
 
-The active agent interprets meaning. The optional read-only helper
-`kit instructions title --scope labcore --domain eventing --objective 'prod delivery'`
-formats already-resolved fields; it does not infer meaning from arbitrary work
-text. Pass `--current` and `--accurate` when the current title still owns the
-outcome. `--json` exposes the decision; normal output is empty when unchanged.
-It is not necessary to call this helper at every checkpoint.
+The active agent interprets meaning and formats the resolved scope, domain,
+and objective.
 
 ## Forks
 
@@ -89,10 +85,10 @@ exposing a supported app-server connection may use `thread/name/set` with
 `threadId` and `name`. Do not start another server or resume a session solely
 to rename it. Without that binding, offer `/rename <title>` in the CLI.
 
-Codex's separate initialization rule still orders initial rename before pin;
-it does not forbid later semantic title updates. If the initial prompt is an
-unread attachment, defer semantic derivation until it has been read rather
-than inventing its objective. Preserve the existing pin behavior.
+For a new Codex chat, attempt the initial rename before pinning. Continue
+when either capability is unavailable. If the initial prompt is an unread
+attachment, read it before deriving the title. Later semantic title updates
+preserve the chat's pin state.
 
 ### Claude Code CLI and Code in Desktop
 

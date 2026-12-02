@@ -9,16 +9,14 @@ Authority order:
 1. safety, filesystem, privacy, and permission constraints
 2. the current user request
 3. this constitution
-4. feature `SPEC.md`
-5. feature `PLAN.md`
-6. feature `TASKS.md`
-7. feature `BRAINSTORM.md`
-8. existing repo conventions
+4. the Kit-managed agent contract and contextual rules
+5. feature `SPEC.md`
+6. existing repo conventions
 
-Repo-local Markdown under `docs/` is the system of record. `AGENTS.md`,
-`CLAUDE.md`, and `.github/copilot-instructions.md` are routing tables only.
-Keep them short, aligned with `docs/agents/*`, and free of durable project
-manual content.
+Repo-local Markdown under `docs/` is the system of record. Keep the shared Kit
+contract aligned in `AGENTS.md`, `CLAUDE.md`, and
+`.github/copilot-instructions.md`. Record durable project knowledge under
+`docs/`.
 
 ## Current Project State
 
@@ -60,8 +58,7 @@ Long-term direction:
   cleverness.
 - Runtime behavior should be local, deterministic, and scriptable unless a
   feature spec explicitly requires otherwise.
-- Documentation and implementation must stay aligned through feature artifacts
-  and the project progress summary.
+- Documentation and implementation must stay aligned through feature specs.
 
 ## Goals
 
@@ -69,7 +66,7 @@ Long-term direction:
 - Optimize for correctness, clarity, and performance in that order.
 - Keep implementation code explicit, idiomatic, and easy to inspect.
 - Keep dependencies small, justified, and documented by purpose.
-- Make behavior changes traceable through feature docs and progress summaries.
+- Make behavior changes traceable through feature specs.
 - Keep validation evidence close to the change that required it.
 
 ## Non-Goals
@@ -118,14 +115,9 @@ Prefer a small core with boring control flow.
 Feature work lives under `docs/specs/<feature>/` when the work is new,
 substantial, cross-cutting, or already has feature docs.
 
-Canonical feature flow:
-
-1. `BRAINSTORM.md`
-2. `SPEC.md`
-3. `PLAN.md`
-4. `TASKS.md`
-5. implementation
-6. validation and documentation reflection
+Use one `SPEC.md` for the accepted plan, material decisions, discoveries,
+validation, outcome, and repository memory. Read legacy staged artifacts only
+when their historical evidence helps resolve the current decision.
 
 Do not mix multiple features in one `docs/specs/<feature>/` directory.
 
@@ -159,8 +151,7 @@ Naming conventions:
 
 - CLI command names and feature slugs use lowercase kebab case.
 - Environment variables use uppercase snake case.
-- Markdown feature artifacts use canonical uppercase names:
-  `BRAINSTORM.md`, `SPEC.md`, `PLAN.md`, and `TASKS.md`.
+- The canonical Markdown feature artifact is `SPEC.md`.
 - Durable reference files under `docs/references/` use lowercase kebab case.
 - Feature directories use the Kit numbering convention from `.kit.yaml`:
   four-digit numeric prefix, hyphen separator, descriptive slug.
@@ -248,22 +239,10 @@ those docs unless the change is purely mechanical.
 
 ### Spec-Driven Execution
 
-For feature work, execution order is:
-
-1. read the relevant `TASKS.md` entry
-2. read the linked `PLAN.md` section
-3. read the linked `SPEC.md` requirement
-4. read `BRAINSTORM.md` only for unresolved rationale
-5. inspect implementation files
-6. update canonical docs first when implementation changes behavior,
-   requirements, or approach
-7. implement
-8. validate
-9. update progress tracking
-
-Run the readiness gate before implementation. Challenge the docs for
-contradictions, ambiguity, hidden assumptions, missing failure modes, task gaps,
-and scope creep. If the gate fails, fix the canonical docs first.
+Read the relevant `SPEC.md` sections and implementation files. Resolve
+material ambiguity and confirm the acceptance and validation criteria before
+implementation. Update the spec before changing agreed behavior, requirements,
+or approach. After validation, record observed evidence and durable decisions.
 
 ### Ad Hoc Execution
 
@@ -277,24 +256,6 @@ For ad hoc work:
 
 Do not create feature docs for ad hoc work unless scope grows enough to require
 the spec-driven track.
-
-### Progress Tracking
-
-`docs/PROJECT_PROGRESS_SUMMARY.md` must reflect the highest completed artifact
-per feature at all times.
-
-Update it whenever a feature artifact is created, completed, renamed, removed,
-or advanced. If no feature docs exist, the summary must explicitly say so.
-
-Highest completed artifact order:
-
-1. none
-2. `BRAINSTORM.md`
-3. `SPEC.md`
-4. `PLAN.md`
-5. `TASKS.md`
-6. implementation validated
-7. reflected complete
 
 ### Skills And References
 
@@ -310,8 +271,8 @@ Use `docs/references/*` for durable repo-wide context. Use
 
 ### Dispatch And Subagents
 
-Keep broad or noisy discovery in RLM first. Use `kit dispatch` or subagents only
-after workstreams are narrow enough to predict overlap.
+Use progressive disclosure for broad or noisy discovery. Delegate only after
+workstreams are narrow enough to predict overlap.
 
 Rules:
 
@@ -339,19 +300,9 @@ Rules:
 ### Kit-Managed Baseline Rules
 
 <!-- BEGIN KIT-MANAGED BASELINE RULES -->
-- Treat `docs/CONSTITUTION.md` as the canonical project contract.
-- Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` aligned with the repo-local docs tree.
-- Use native agent planning for research, clarification, design, and implementation planning.
-- Before implementation, inspect code and repository memory; create or adopt `SPEC.md` when material rationale exists.
-- After validation, curate feature rationale, project invariants, reusable practices, and domain knowledge into their scope-appropriate canonical documents.
-- Allow a justified `not required` repository-memory decision when code and tests preserve the complete durable truth.
-- Before a substantial terminal completion or handoff response, load `docs/references/rules/agent-completion-output.md` which requires no response format; write in the shape the content calls for and never leave the reader wrong about a blocker, incomplete scope, a required action, or a failing or unobserved check.
-- Before commit, pull request, issue, comment, or other attribution text, load `docs/references/rules/human-authorship.md`. Only the human user may be displayed as author; do not attribute coding agents, tools, or bots.
-- Keep every version-control-eligible handwritten implementation/source and test file at 300 physical lines or less.
-- Before delivery, audit the complete affected source/test scope; whole-project reconcile and scheduled maintenance audit the entire repository.
-- Exclude documentation files, all `docs/**`, all `.kit/**`, `.kit.yaml`, ignored files, vendored dependencies, and proven generated files.
-- Split oversized files by semantic responsibility while preserving stable public entry points and behavior; never use minification or arbitrary numbered chunks to claim compliance.
+- Kit's universal agent rules live in the Kit-managed block of `AGENTS.md` (rendered identically into `CLAUDE.md` and `.github/copilot-instructions.md`), and contextual rules live in `docs/references/rules/`. This Constitution records project-specific invariants and does not restate them.
 <!-- END KIT-MANAGED BASELINE RULES -->
+
 ## Non-Negotiable Constraints
 
 - Keep changes minimal and reversible.
@@ -359,6 +310,8 @@ Rules:
 - Keep `AGENTS.md`, `CLAUDE.md`, and `.github/copilot-instructions.md` aligned
   with the repo-local docs tree.
 - Do not run `git add` or `git commit` without explicit approval.
+- Never bypass branch protection, required checks, reviews, or merge queues.
+  The generic Kit `ci-outage` bypass does not apply to this repository.
 - Do not run `coderabbit --prompt-only` unless explicitly requested or approved.
 - Do not commit `.env`, `.envrc`, Kit cache/state, build artifacts, coverage
   files, or machine-local scratch files.
@@ -374,8 +327,8 @@ Rules:
   disclosure.
 - `Feature`: a scoped unit of product or behavior work under
   `docs/specs/<feature>/`.
-- `Artifact`: one of the canonical feature documents or tracked implementation
-  completion states used by `docs/PROJECT_PROGRESS_SUMMARY.md`.
+- `Artifact`: a repository-backed document or stable validation result that
+  records a decision or outcome.
 - `Reference`: durable repo-local context under `docs/references/`.
 - `Secondary global input`: a non-repo instruction or skill source used only
   after repo-local docs are exhausted.
