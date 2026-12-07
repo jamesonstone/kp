@@ -16,17 +16,17 @@ func TestListPickerSelection(t *testing.T) {
 		withClipboard(fake),
 		withPicker(t, func(items []picker.Item) (string, error) {
 			got = items
-			return "handoff", nil
+			return "design", nil
 		}),
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Join(itemIDs(got), ",") != "handoff,merge,review,ship" {
+	if strings.Join(itemIDs(got), ",") != "design,handoff,merge,review,ship" {
 		t.Fatalf("list items = %v", itemIDs(got))
 	}
-	if got[0].Command != "kp handoff" || got[0].Preview != stdout {
-		t.Fatalf("handoff item = %+v", got[0])
+	if got[0].Command != "kp design" || got[0].Preview != stdout {
+		t.Fatalf("design item = %+v", got[0])
 	}
 	if fake.copied != stdout || fake.pasted {
 		t.Fatalf("clipboard copied=%q pasted=%v", fake.copied, fake.pasted)
@@ -94,7 +94,7 @@ func TestPickerNoFZFValidSelection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(stderr, "1\thandoff\tCreate a temporary Markdown handoff\n") {
+	if !strings.Contains(stderr, "1\tdesign\tDrive Copilot inline suggestions in VS Code\n") {
 		t.Fatalf("stderr = %q", stderr)
 	}
 	if fake.copied == "" {
