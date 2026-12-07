@@ -15,7 +15,7 @@ func TestListPlain(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if stdout != "handoff\nmerge\nreview\nship\n" {
+	if stdout != "design\nhandoff\nmerge\nreview\nship\n" {
 		t.Fatalf("stdout = %q", stdout)
 	}
 }
@@ -26,7 +26,8 @@ func TestListVerbose(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	want := "handoff\tCreate a temporary Markdown handoff\tbuiltin\n" +
+	want := "design\tDrive Copilot inline suggestions in VS Code\tbuiltin\n" +
+		"handoff\tCreate a temporary Markdown handoff\tbuiltin\n" +
 		"merge\tContext-aware PR merge and deployment\tbuiltin\n" +
 		"review\tIndependent branch/PR review\tbuiltin\n" +
 		"ship\tPre-authorize task delivery\tbuiltin\n"
@@ -56,6 +57,7 @@ func TestRootHelpShowsHelpWithoutSideEffects(t *testing.T) {
 		"Usage",
 		"kp <prompt>",
 		"Prompt Commands",
+		"kp design",
 		"kp handoff",
 		"kp merge",
 		"kp review",
