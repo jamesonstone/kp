@@ -26,7 +26,7 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantIDs := []string{"command:cursor:env-setup", "prompt:design", "prompt:handoff", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
+	wantIDs := []string{"command:cursor:env-setup", "prompt:handoff", "prompt:inline", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
 	if strings.Join(itemIDs(got), ",") != strings.Join(wantIDs, ",") {
 		t.Fatalf("launcher items = %v, want %v", itemIDs(got), wantIDs)
 	}
@@ -35,13 +35,13 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 	if cursor.Title != "Set up a Cursor cloud environment" || cursor.Command != "kp cursor env-setup" || cursor.Group != "prompts" {
 		t.Fatalf("cursor item = %+v", cursor)
 	}
-	design := got[1]
-	if design.Title != "Drive Copilot inline suggestions in VS Code" || design.Command != "kp design" || design.Group != "prompts" {
-		t.Fatalf("design item = %+v", design)
-	}
-	handoff := got[2]
+	handoff := got[1]
 	if handoff.Title != "Create a temporary Markdown handoff" || handoff.Command != "kp handoff" || handoff.Group != "prompts" {
 		t.Fatalf("handoff item = %+v", handoff)
+	}
+	inline := got[2]
+	if inline.Title != "Drive Copilot inline suggestions in VS Code" || inline.Command != "kp inline" || inline.Group != "prompts" {
+		t.Fatalf("inline item = %+v", inline)
 	}
 	review := got[4]
 	if review.Title != "Independent branch/PR review" || review.Command != "kp review" || review.Group != "prompts" {

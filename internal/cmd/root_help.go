@@ -127,8 +127,8 @@ func builtInPromptRows(commandPath string) []helpRow {
 	builtIns, err := prompt.BuiltIns()
 	if err != nil {
 		return []helpRow{
-			{command: commandPath + " design", summary: "Drive Copilot inline suggestions in VS Code"},
 			{command: commandPath + " handoff", summary: "Create a temporary Markdown handoff"},
+			{command: commandPath + " inline", summary: "Drive Copilot inline suggestions in VS Code"},
 			{command: commandPath + " merge", summary: "Context-aware PR merge and deployment"},
 			{command: commandPath + " review", summary: "Independent branch/PR review"},
 			{command: commandPath + " ship", summary: "Pre-authorize task delivery"},
