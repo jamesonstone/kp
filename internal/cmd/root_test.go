@@ -15,7 +15,7 @@ func TestListPlain(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if stdout != "handoff\ninline\nmerge\nreview\nship\n" {
+	if stdout != "clarify\nhandoff\ninline\nmerge\nreview\nship\n" {
 		t.Fatalf("stdout = %q", stdout)
 	}
 }
@@ -26,7 +26,8 @@ func TestListVerbose(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	want := "handoff\tCreate a temporary Markdown handoff\tbuiltin\n" +
+	want := "clarify\tClarify before implementing\tbuiltin\n" +
+		"handoff\tCreate a temporary Markdown handoff\tbuiltin\n" +
 		"inline\tDrive Copilot inline suggestions in VS Code\tbuiltin\n" +
 		"merge\tContext-aware PR merge and deployment\tbuiltin\n" +
 		"review\tIndependent branch/PR review\tbuiltin\n" +
@@ -57,6 +58,7 @@ func TestRootHelpShowsHelpWithoutSideEffects(t *testing.T) {
 		"Usage",
 		"kp <prompt>",
 		"Prompt Commands",
+		"kp clarify",
 		"kp handoff",
 		"kp inline",
 		"kp merge",
@@ -101,7 +103,7 @@ func TestRootHelpShowsHelpWithoutSideEffects(t *testing.T) {
 		strings.Index(stdout, "Cursor") > strings.Index(stdout, "Port Tools") {
 		t.Fatalf("cursor section is out of order:\n%s", stdout)
 	}
-	if strings.Contains(stdout, "kp clarify ") {
+	if strings.Contains(stdout, "kp goal ") {
 		t.Fatalf("stdout includes removed legacy command: %q", stdout)
 	}
 	if registryCalled || clipboardCalled {

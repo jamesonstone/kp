@@ -59,6 +59,9 @@ func TestV0CopiesAndVerifiesLikeRootPrompts(t *testing.T) {
 
 func TestRootNoLongerResolvesLegacyNames(t *testing.T) {
 	for _, name := range v0Names {
+		if name == "clarify" {
+			continue
+		}
 		_, _, err := executeTestCommand(t, name, "--print")
 		if ExitCode(err) != ExitUser {
 			t.Fatalf("%s: ExitCode = %d, err = %v", name, ExitCode(err), err)
@@ -70,6 +73,27 @@ func TestRootNoLongerResolvesLegacyNames(t *testing.T) {
 }
 
 func TestUserPromptCanReuseLegacyName(t *testing.T) {
+	configDir := t.TempDir()
+	writeUserPrompt(t, configDir, "goal", "My own goal.\n")
+
+	stdout, _, err := executeTestCommandWithConfig(t, configDir, "goal", "--print")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stdout != "My own goal.\n" {
+		t.Fatalf("stdout = %q", stdout)
+	}
+
+	stdout, _, err = executeTestCommandWithConfig(t, configDir, "v0", "goal", "--print")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if stdout == "My own goal.\n" || stdout == "" {
+		t.Fatalf("v0 stdout = %q, want the built-in legacy prompt", stdout)
+	}
+}
+
+func TestUserPromptOverridesRootClarifyWithoutChangingV0(t *testing.T) {
 	configDir := t.TempDir()
 	writeUserPrompt(t, configDir, "clarify", "My own clarify.\n")
 

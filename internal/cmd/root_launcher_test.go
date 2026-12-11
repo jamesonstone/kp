@@ -26,32 +26,36 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantIDs := []string{"command:cursor:env-setup", "prompt:handoff", "prompt:inline", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
+	wantIDs := []string{"prompt:clarify", "command:cursor:env-setup", "prompt:handoff", "prompt:inline", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
 	if strings.Join(itemIDs(got), ",") != strings.Join(wantIDs, ",") {
 		t.Fatalf("launcher items = %v, want %v", itemIDs(got), wantIDs)
 	}
 
-	cursor := got[0]
+	clarify := got[0]
+	if clarify.Title != "Clarify before implementing" || clarify.Command != "kp clarify" || clarify.Group != "prompts" {
+		t.Fatalf("clarify item = %+v", clarify)
+	}
+	cursor := got[1]
 	if cursor.Title != "Set up a Cursor cloud environment" || cursor.Command != "kp cursor env-setup" || cursor.Group != "prompts" {
 		t.Fatalf("cursor item = %+v", cursor)
 	}
-	handoff := got[1]
+	handoff := got[2]
 	if handoff.Title != "Create a temporary Markdown handoff" || handoff.Command != "kp handoff" || handoff.Group != "prompts" {
 		t.Fatalf("handoff item = %+v", handoff)
 	}
-	inline := got[2]
+	inline := got[3]
 	if inline.Title != "Drive Copilot inline suggestions in VS Code" || inline.Command != "kp inline" || inline.Group != "prompts" {
 		t.Fatalf("inline item = %+v", inline)
 	}
-	review := got[4]
+	review := got[5]
 	if review.Title != "Independent branch/PR review" || review.Command != "kp review" || review.Group != "prompts" {
 		t.Fatalf("review item = %+v", review)
 	}
-	task := got[6]
+	task := got[7]
 	if task.Title != "Start a task from scratch" || task.Command != "kp task" || task.Group != "prompts" {
 		t.Fatalf("task item = %+v", task)
 	}
-	for _, item := range got[7:] {
+	for _, item := range got[8:] {
 		if item.Group != "commands" {
 			t.Fatalf("tool item %q in group %q", item.ID, item.Group)
 		}
@@ -168,7 +172,7 @@ func TestRootLauncherCancelUsesFarewell(t *testing.T) {
 
 func TestRootLauncherRejectsUnknownSelection(t *testing.T) {
 	fake := &fakeClipboard{}
-	_, _, err := executeTestCommand(t, withClipboard(fake), withPicker(t, selectItem("prompt:clarify")))
+	_, _, err := executeTestCommand(t, withClipboard(fake), withPicker(t, selectItem("prompt:goal")))
 	if ExitCode(err) != ExitUser || !strings.Contains(err.Error(), "invalid picker selection") {
 		t.Fatalf("ExitCode = %d, err = %v", ExitCode(err), err)
 	}

@@ -16,7 +16,7 @@ func TestRegistry_ListSorted(t *testing.T) {
 	for i, prompt := range prompts {
 		got[i] = prompt.Name
 	}
-	want := []string{"handoff", "inline", "merge", "review", "ship"}
+	want := []string{"clarify", "handoff", "inline", "merge", "review", "ship"}
 	if len(got) != len(want) {
 		t.Fatalf("names = %v, want %v", got, want)
 	}
