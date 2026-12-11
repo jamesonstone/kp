@@ -22,11 +22,14 @@ func TestListPickerSelection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Join(itemIDs(got), ",") != "handoff,inline,merge,review,ship" {
+	if strings.Join(itemIDs(got), ",") != "clarify,handoff,inline,merge,review,ship" {
 		t.Fatalf("list items = %v", itemIDs(got))
 	}
-	if got[1].Command != "kp inline" || got[1].Preview != stdout {
-		t.Fatalf("inline item = %+v", got[1])
+	if got[0].Command != "kp clarify" {
+		t.Fatalf("clarify item = %+v", got[0])
+	}
+	if got[2].Command != "kp inline" || got[2].Preview != stdout {
+		t.Fatalf("inline item = %+v", got[2])
 	}
 	if fake.copied != stdout || fake.pasted {
 		t.Fatalf("clipboard copied=%q pasted=%v", fake.copied, fake.pasted)
@@ -88,13 +91,13 @@ func TestPickerNoFZFValidSelection(t *testing.T) {
 	_, stderr, err := executeTestCommand(t,
 		"list",
 		"--no-fzf",
-		withStdin("2\n"),
+		withStdin("1\n"),
 		withClipboard(fake),
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if !strings.Contains(stderr, "2\tinline\tDrive Copilot inline suggestions in VS Code\n") {
+	if !strings.Contains(stderr, "1\tclarify\tClarify before implementing\n") {
 		t.Fatalf("stderr = %q", stderr)
 	}
 	if fake.copied == "" {

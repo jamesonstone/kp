@@ -57,6 +57,9 @@ kp
 # see the grouped help page
 kp --help
 
+# ask clarifying questions only when unresolved ambiguity could affect the outcome
+kp clarify
+
 # ask the current coding agent to write a temporary Markdown handoff
 kp handoff
 
@@ -138,6 +141,7 @@ prompt. Select Help for the complete command reference.
 | `kp --help`                | Show the grouped help page without opening the launcher.          | Terminal discovery, docs, scripts | ✅ ready        |
 | `kp task`                  | Start a task from scratch: fill in the template in your editor, then print and copy it. `kp init` is an alias. | Starting a coding-agent task      | ✅ ready        |
 | `kp task --output-only`    | Print the blank task template without copying.                    | Pipes, scripts, local files       | ✅ ready        |
+| `kp clarify`               | Print and copy a prompt instructing the agent to ask clarifying questions only when unresolved ambiguity could materially affect the outcome. | Starting implementation tasks     | ✅ ready        |
 | `kp handoff`               | Print and copy a prompt asking the coding agent to write a temporary Markdown handoff. | Resuming work in a fresh agent chat | ✅ ready        |
 | `kp inline`                | Print and copy the high-performance prompt template for GitHub Copilot inline next suggestions in VS Code. | Drafting coding-agent prompts     | ✅ ready        |
 | `kp merge`                 | Print and copy the context-aware merge/deployment prompt.         | Cross-repo release coordination   | ✅ ready        |
@@ -169,6 +173,7 @@ prompt. Select Help for the complete command reference.
 
 | Prompt   | Label                                 | Status      |
 | -------- | ------------------------------------- | ----------- |
+| `clarify` | Clarify before implementing          | ✅ embedded |
 | `handoff` | Create a temporary Markdown handoff   | ✅ embedded |
 | `inline` | Drive Copilot inline suggestions in VS Code | ✅ embedded |
 | `merge`  | Context-aware PR merge and deployment | ✅ embedded |
@@ -188,12 +193,12 @@ and copies its prompt, including `--print` and `--copy`.
 
 These prompts moved under `kp v0` so their names are free for new root
 commands. Each behaves exactly as its former root command did, including
-`--print` and `--copy`. Running an old name at the root, such as `kp clarify`,
+`--print` and `--copy`. Running an old name at the root, such as `kp goal`,
 reports where it moved unless you have a user prompt with that name.
 
 `kp v0` always serves the built-in text. If you had edited one of these
 prompts, your copy in the prompt library now answers at the root (for example
-`kp clarify`), and `kp v0 clarify` still gives the original.
+`kp goal`), and `kp v0 goal` still gives the original.
 
 | Command            | Label                             |
 | ------------------ | --------------------------------- |
