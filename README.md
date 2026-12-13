@@ -57,7 +57,7 @@ kp
 # see the grouped help page
 kp --help
 
-# ask clarifying questions only when unresolved ambiguity could affect the outcome
+# resolve unclear details from context; ask only when ambiguous and costly to get wrong
 kp clarify
 
 # ask the current coding agent to write a temporary Markdown handoff
@@ -141,7 +141,7 @@ prompt. Select Help for the complete command reference.
 | `kp --help`                | Show the grouped help page without opening the launcher.          | Terminal discovery, docs, scripts | ✅ ready        |
 | `kp task`                  | Start a task from scratch: fill in the template in your editor, then print and copy it. `kp init` is an alias. | Starting a coding-agent task      | ✅ ready        |
 | `kp task --output-only`    | Print the blank task template without copying.                    | Pipes, scripts, local files       | ✅ ready        |
-| `kp clarify`               | Print and copy a prompt instructing the agent to ask clarifying questions only when unresolved ambiguity could materially affect the outcome. | Starting implementation tasks     | ✅ ready        |
+| `kp clarify`               | Print and copy a prompt instructing the agent to resolve unclear details from context and ask only when evidence is ambiguous and a wrong answer would be costly to correct. | Implementation tasks              | ✅ ready        |
 | `kp handoff`               | Print and copy a prompt asking the coding agent to write a temporary Markdown handoff. | Resuming work in a fresh agent chat | ✅ ready        |
 | `kp inline`                | Print and copy the high-performance prompt template for GitHub Copilot inline next suggestions in VS Code. | Drafting coding-agent prompts     | ✅ ready        |
 | `kp merge`                 | Print and copy the context-aware merge/deployment prompt.         | Cross-repo release coordination   | ✅ ready        |
