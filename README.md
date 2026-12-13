@@ -57,7 +57,7 @@ kp
 # see the grouped help page
 kp --help
 
-# ask clarifying questions only when unresolved ambiguity could affect the outcome
+# resolve unclear details from context; ask only when ambiguous and costly to get wrong
 kp clarify
 
 # ask the current coding agent to write a temporary Markdown handoff
