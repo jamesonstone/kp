@@ -15,7 +15,7 @@ func TestListPlain(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if stdout != "clarify\nhandoff\ninline\nmerge\nreview\nship\n" {
+	if stdout != "clarify\nhandoff\ninline\niterate\nmerge\nreview\nship\n" {
 		t.Fatalf("stdout = %q", stdout)
 	}
 }
@@ -29,6 +29,7 @@ func TestListVerbose(t *testing.T) {
 	want := "clarify\tClarify before implementing\tbuiltin\n" +
 		"handoff\tCreate a temporary Markdown handoff\tbuiltin\n" +
 		"inline\tDrive Copilot inline suggestions in VS Code\tbuiltin\n" +
+		"iterate\tIterate toward convergence on subjective work\tbuiltin\n" +
 		"merge\tContext-aware PR merge and deployment\tbuiltin\n" +
 		"review\tIndependent branch/PR review\tbuiltin\n" +
 		"ship\tPre-authorize task delivery\tbuiltin\n"
@@ -61,6 +62,7 @@ func TestRootHelpShowsHelpWithoutSideEffects(t *testing.T) {
 		"kp clarify",
 		"kp handoff",
 		"kp inline",
+		"kp iterate",
 		"kp merge",
 		"kp review",
 		"kp ship",

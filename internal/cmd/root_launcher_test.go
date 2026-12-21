@@ -26,7 +26,7 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	wantIDs := []string{"prompt:clarify", "command:cursor:env-setup", "prompt:handoff", "prompt:inline", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
+	wantIDs := []string{"prompt:clarify", "command:cursor:env-setup", "prompt:handoff", "prompt:inline", "prompt:iterate", "prompt:merge", "prompt:review", "prompt:ship", "command:task", "command:find-port", "command:help"}
 	if strings.Join(itemIDs(got), ",") != strings.Join(wantIDs, ",") {
 		t.Fatalf("launcher items = %v, want %v", itemIDs(got), wantIDs)
 	}
@@ -47,15 +47,19 @@ func TestRootLauncherListsCurrentActions(t *testing.T) {
 	if inline.Title != "Drive Copilot inline suggestions in VS Code" || inline.Command != "kp inline" || inline.Group != "prompts" {
 		t.Fatalf("inline item = %+v", inline)
 	}
-	review := got[5]
+	iterate := got[4]
+	if iterate.Title != "Iterate toward convergence on subjective work" || iterate.Command != "kp iterate" || iterate.Group != "prompts" {
+		t.Fatalf("iterate item = %+v", iterate)
+	}
+	review := got[6]
 	if review.Title != "Independent branch/PR review" || review.Command != "kp review" || review.Group != "prompts" {
 		t.Fatalf("review item = %+v", review)
 	}
-	task := got[7]
+	task := got[8]
 	if task.Title != "Start a task from scratch" || task.Command != "kp task" || task.Group != "prompts" {
 		t.Fatalf("task item = %+v", task)
 	}
-	for _, item := range got[8:] {
+	for _, item := range got[9:] {
 		if item.Group != "commands" {
 			t.Fatalf("tool item %q in group %q", item.ID, item.Group)
 		}

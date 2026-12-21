@@ -22,7 +22,7 @@ func TestListPickerSelection(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if strings.Join(itemIDs(got), ",") != "clarify,handoff,inline,merge,review,ship" {
+	if strings.Join(itemIDs(got), ",") != "clarify,handoff,inline,iterate,merge,review,ship" {
 		t.Fatalf("list items = %v", itemIDs(got))
 	}
 	if got[0].Command != "kp clarify" {
@@ -30,6 +30,9 @@ func TestListPickerSelection(t *testing.T) {
 	}
 	if got[2].Command != "kp inline" || got[2].Preview != stdout {
 		t.Fatalf("inline item = %+v", got[2])
+	}
+	if got[3].Command != "kp iterate" {
+		t.Fatalf("iterate item = %+v", got[3])
 	}
 	if fake.copied != stdout || fake.pasted {
 		t.Fatalf("clipboard copied=%q pasted=%v", fake.copied, fake.pasted)
