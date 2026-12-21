@@ -69,6 +69,9 @@ kp review
 # drive GitHub Copilot inline next suggestions in VS Code
 kp inline
 
+# iteratively refine subjective work until it converges on consumer quality
+kp iterate
+
 # coordinate context-derived PR merges and deployments
 kp merge
 
@@ -144,6 +147,7 @@ prompt. Select Help for the complete command reference.
 | `kp clarify`               | Print and copy a prompt instructing the agent to resolve unclear details from context and ask only when evidence is ambiguous and a wrong answer would be costly to correct. | Implementation tasks              | ✅ ready        |
 | `kp handoff`               | Print and copy a prompt asking the coding agent to write a temporary Markdown handoff. | Resuming work in a fresh agent chat | ✅ ready        |
 | `kp inline`                | Print and copy the high-performance prompt template for GitHub Copilot inline next suggestions in VS Code. | Drafting coding-agent prompts     | ✅ ready        |
+| `kp iterate`               | Print and copy a convergent iteration prompt anchored on a cold consumer test, defect rubric, anti-bloat guardrail, and explicit stop condition. | Subjective rulesets, specs, docs, UI, refactors | ✅ ready        |
 | `kp merge`                 | Print and copy the context-aware merge/deployment prompt.         | Cross-repo release coordination   | ✅ ready        |
 | `kp review`                | Print and copy a read-only correctness review of the branch/PR against its target and stated intent. | Coding-agent chats              | ✅ ready        |
 | `kp ship`                  | Print and copy the task-delivery pre-authorization prompt.        | Coding-agent chats that should land through merge | ✅ ready        |
@@ -176,6 +180,7 @@ prompt. Select Help for the complete command reference.
 | `clarify` | Clarify before implementing          | ✅ embedded |
 | `handoff` | Create a temporary Markdown handoff   | ✅ embedded |
 | `inline` | Drive Copilot inline suggestions in VS Code | ✅ embedded |
+| `iterate` | Iterate toward convergence on subjective work | ✅ embedded |
 | `merge`  | Context-aware PR merge and deployment | ✅ embedded |
 | `review` | Independent branch/PR review          | ✅ embedded |
 | `ship`   | Pre-authorize task delivery           | ✅ embedded |
